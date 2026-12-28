@@ -27,7 +27,7 @@ app.whenReady().then(()=>{
   const w=WIN=new BrowserWindow({width:1400,height:900,title:'Platina Leonida',backgroundColor:'#0f2a2e',webPreferences:{preload:fs.existsSync(path.join(__dirname,'preload.js'))?path.join(__dirname,'preload.js'):path.join(BUNDLED,'preload.js'),contextIsolation:true,sandbox:false}});
   w.webContents.setWindowOpenHandler(({url})=>{if(/^https?:/.test(url))shell.openExternal(url);return{action:'deny'}});
   w.webContents.on('will-navigate',(e,url)=>{if(!url.startsWith('leo://')){e.preventDefault();if(/^https?:/.test(url))shell.openExternal(url)}});
-  Menu.setApplicationMenu(Menu.buildFromTemplate([{label:'Arquivo',submenu:[{label:'Verificar atualizações',click:()=>checa(true)},{type:'separator'},{label:'Abrir pasta das fotos e do progresso',click:()=>shell.openPath(UD)},{type:'separator'},{role:'quit',label:'Sair'}]},{label:'Exibir',submenu:[{role:'reload',label:'Recarregar'},{role:'togglefullscreen',label:'Tela cheia'},{role:'zoomIn',label:'Aumentar'},{role:'zoomOut',label:'Diminuir'},{role:'resetZoom',label:'Tamanho normal'},{type:'separator'},{role:'toggleDevTools',label:'Ferramentas de desenvolvedor'}]}]));
+  Menu.setApplicationMenu(Menu.buildFromTemplate([{label:'Arquivo',submenu:[{label:'Verificar atualizações',click:()=>checa(true)},{type:'separator'},{label:'Começar do zero (redefinir progresso)…',click:()=>zera()},{type:'separator'},{label:'Abrir pasta das fotos e do progresso',click:()=>shell.openPath(UD)},{type:'separator'},{role:'quit',label:'Sair'}]},{label:'Exibir',submenu:[{role:'reload',label:'Recarregar'},{role:'togglefullscreen',label:'Tela cheia'},{role:'zoomIn',label:'Aumentar'},{role:'zoomOut',label:'Diminuir'},{role:'resetZoom',label:'Tamanho normal'},{type:'separator'},{role:'toggleDevTools',label:'Ferramentas de desenvolvedor'}]}]));
   w.loadURL('leo://app/index.html');
   setTimeout(()=>checa(false),6000);
 });
@@ -37,6 +37,17 @@ const vnum=v=>String(v||'0').replace(/^v/,'').split('.').map(n=>parseInt(n)||0);
 const maior=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false};
 function versaoAtual(){let d='0';try{d=JSON.parse(fs.readFileSync(path.join(UPD,'versao.json'),'utf8')).versao}catch{}return maior(d,app.getVersion())?d:app.getVersion()}
 async function baixa(url,out,done,tot){const r=await net.fetch(url,{headers:{'User-Agent':'PlatinaLeonida'},cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status+' em '+url.split('/').pop());const rd=r.body.getReader();for(;;){const{done:d,value}=await rd.read();if(d)break;out.write(Buffer.from(value));done.n+=value.length;if(tot&&WIN)WIN.setProgressBar(Math.min(1,done.n/tot))}}
+// apaga o progresso, os pontos, os ajustes e as fotos do usuário; o mapa, o guia e as fotos dos pontos continuam
+async function zera(){
+  const q=await DLG(WIN,{type:'warning',buttons:['Salvar backup e zerar','Zerar sem backup','Cancelar'],defaultId:0,cancelId:2,noLink:true,message:'Começar do zero?',detail:'Tudo o que você marcou, os pontos que você criou, as posições corrigidas e as fotos que você adicionou serão apagados. O mapa e o guia continuam completos.\n\nRecomendo salvar um backup antes, para poder voltar se precisar.'});
+  if(q.response===2)return;
+  if(q.response===0){const r=await dialog.showSaveDialog(WIN,{defaultPath:path.join(app.getPath('documents'),'platina-leonida-backup-'+new Date().toISOString().slice(0,10)+'.json'),filters:[{name:'Backup',extensions:['json']}]});if(r.canceled||!r.filePath)return;let txt=null;try{txt=await WIN.webContents.executeJavaScript('typeof pack==="function"?pack():null')}catch{}fs.writeFileSync(r.filePath,txt||JSON.stringify({app:'platina-leonida',versao:app.getVersion(),data:DB}))}
+  const c=await DLG(WIN,{type:'warning',buttons:['Sim, zerar tudo','Cancelar'],defaultId:1,cancelId:1,noLink:true,message:'Tem certeza?',detail:'Não dá para desfazer sem o backup.'});
+  if(c.response!==0)return;
+  DB={};flush();try{for(const f of fs.readdirSync(UBLOB))fs.rmSync(path.join(UBLOB,f),{force:true})}catch{}
+  await WIN.webContents.session.clearStorageData({storages:['localstorage','indexdb','cachestorage']});
+  WIN.reload();
+}
 let checando=false;
 async function checa(manual){if(checando)return;checando=true;try{
   const r=await net.fetch(RAW+'versao.json?t='+Date.now(),{headers:{'User-Agent':'PlatinaLeonida'},cache:'no-store'});
