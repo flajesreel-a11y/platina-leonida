@@ -1,9 +1,9 @@
 {
- "versao": "1.1.2",
- "notas": "Mapa bem mais leve no zoom: as imagens do mapa foram divididas em pedaços menores, que carregam e desenham bem mais rápido. Nos testes, as travadas ao aproximar e afastar caíram para menos da metade. Inclui o Modo leve (menu Exibir) e o Começar do zero (menu Arquivo).",
+ "versao": "1.1.3",
+ "notas": "Removida uma caixa amarela repetida perto do posto Alpha, em Port Gellhorn.",
  "partes": [
-  "atualizacoes/1.1.2/parte00"
+  "atualizacoes/1.1.3/parte00"
  ],
- "tamanho": 12822646,
- "sha256": "6c36ec2e2ea8ff2fac598593e64fb5ca9c22bf6af7ee8387cea321a06b9c55c5"
+ "tamanho": 12822584,
+ "sha256": "982269ea1e5e75cf0c035247f4140d433d2a531188b376d30227f82fdc6155be"
 }
