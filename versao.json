@@ -1,5 +1,9 @@
 {
- "versao": "1.1.0",
- "notas": "Primeira versão com instalador e atualização automática.",
- "partes": []
+ "versao": "1.1.1",
+ "notas": "Mapa mais leve: zoom com menos travadas, pontos desenhados de forma mais simples e agrupados melhor. O mapa não passa mais por cima do menu. Novo: Exibir → Modo leve, para quando o jogo estiver usando toda a placa de vídeo. Novo: Arquivo → Começar do zero.",
+ "partes": [
+  "atualizacoes/1.1.1/parte00"
+ ],
+ "tamanho": 513560,
+ "sha256": "65f673eaffed4026ed2ee9c86f84294796b0cd52e5df72b7de7767a417aea0e9"
 }

@@ -2,6 +2,10 @@ const {app,BrowserWindow,protocol,net,ipcMain,dialog,Menu,shell}=require('electr
 const REQ=global.__LEO_REQ||require,BUNDLED=global.__LEO_BUNDLED||__dirname;
 const path=require('path'),fs=require('fs'),crypto=require('crypto');
 const {pathToFileURL}=require('url');
+// modo leve: desliga a aceleração de vídeo (ajuda quando o jogo está usando toda a memória da placa)
+const CFGF=path.join(app.getPath('userData'),'config.json');let CFG={};try{CFG=JSON.parse(fs.readFileSync(CFGF,'utf8'))}catch{}
+if(CFG.leve)app.disableHardwareAcceleration();
+app.commandLine.appendSwitch('disable-renderer-backgrounding');
 protocol.registerSchemesAsPrivileged([{scheme:'leo',privileges:{standard:true,secure:true,supportFetchAPI:true,corsEnabled:true,stream:true}}]);
 const RES=app.isPackaged?path.join(process.resourcesPath,'data'):path.join(__dirname,'data');
 const SITE=path.join(RES,'site'),RBLOB=path.join(RES,'blob');
@@ -27,7 +31,7 @@ app.whenReady().then(()=>{
   const w=WIN=new BrowserWindow({width:1400,height:900,title:'Platina Leonida',backgroundColor:'#0f2a2e',webPreferences:{preload:fs.existsSync(path.join(__dirname,'preload.js'))?path.join(__dirname,'preload.js'):path.join(BUNDLED,'preload.js'),contextIsolation:true,sandbox:false}});
   w.webContents.setWindowOpenHandler(({url})=>{if(/^https?:/.test(url))shell.openExternal(url);return{action:'deny'}});
   w.webContents.on('will-navigate',(e,url)=>{if(!url.startsWith('leo://')){e.preventDefault();if(/^https?:/.test(url))shell.openExternal(url)}});
-  Menu.setApplicationMenu(Menu.buildFromTemplate([{label:'Arquivo',submenu:[{label:'Verificar atualizações',click:()=>checa(true)},{type:'separator'},{label:'Começar do zero (redefinir progresso)…',click:()=>zera()},{type:'separator'},{label:'Abrir pasta das fotos e do progresso',click:()=>shell.openPath(UD)},{type:'separator'},{role:'quit',label:'Sair'}]},{label:'Exibir',submenu:[{role:'reload',label:'Recarregar'},{role:'togglefullscreen',label:'Tela cheia'},{role:'zoomIn',label:'Aumentar'},{role:'zoomOut',label:'Diminuir'},{role:'resetZoom',label:'Tamanho normal'},{type:'separator'},{role:'toggleDevTools',label:'Ferramentas de desenvolvedor'}]}]));
+  Menu.setApplicationMenu(Menu.buildFromTemplate([{label:'Arquivo',submenu:[{label:'Verificar atualizações',click:()=>checa(true)},{type:'separator'},{label:'Começar do zero (redefinir progresso)…',click:()=>zera()},{type:'separator'},{label:'Abrir pasta das fotos e do progresso',click:()=>shell.openPath(UD)},{type:'separator'},{role:'quit',label:'Sair'}]},{label:'Exibir',submenu:[{label:'Modo leve (sem aceleração de vídeo)',type:'checkbox',checked:!!CFG.leve,click:async it=>{CFG.leve=it.checked;fs.writeFileSync(CFGF,JSON.stringify(CFG));const r=await DLG(WIN,{type:'info',buttons:['Reiniciar agora','Depois'],message:it.checked?'Modo leve ligado.':'Modo leve desligado.',detail:'Use o modo leve se o mapa travar com o jogo aberto. Vale depois de reiniciar o programa.'});if(r.response===0){flush();app.relaunch();app.exit(0)}}},{type:'separator'},{role:'reload',label:'Recarregar'},{role:'togglefullscreen',label:'Tela cheia'},{role:'zoomIn',label:'Aumentar'},{role:'zoomOut',label:'Diminuir'},{role:'resetZoom',label:'Tamanho normal'},{type:'separator'},{role:'toggleDevTools',label:'Ferramentas de desenvolvedor'}]}]));
   w.loadURL('leo://app/index.html');
   setTimeout(()=>checa(false),6000);
 });
