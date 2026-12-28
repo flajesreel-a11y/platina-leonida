@@ -1,0 +1,22 @@
+{
+ "name": "platina-leonida",
+ "version": "1.1.0",
+ "description": "Mapa e guia da platina de Leonida",
+ "main": "main.js",
+ "scripts": {
+  "test": "echo \"Error: no test specified\" && exit 1"
+ },
+ "keywords": [],
+ "author": "Platina Leonida",
+ "license": "ISC",
+ "productName": "Platina Leonida",
+ "devDependencies": {
+  "@electron/packager": "^20.3.1",
+  "electron": "^33.4.11",
+  "electron-builder": "^25.1.8",
+  "resedit": "^2.0.3"
+ },
+ "dependencies": {
+  "adm-zip": "^0.5.18"
+ }
+}
