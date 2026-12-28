@@ -1,9 +1,9 @@
 {
- "versao": "1.1.1",
- "notas": "Mapa mais leve: zoom com menos travadas, pontos desenhados de forma mais simples e agrupados melhor. O mapa não passa mais por cima do menu. Novo: Exibir → Modo leve, para quando o jogo estiver usando toda a placa de vídeo. Novo: Arquivo → Começar do zero.",
+ "versao": "1.1.2",
+ "notas": "Mapa bem mais leve no zoom: as imagens do mapa foram divididas em pedaços menores, que carregam e desenham bem mais rápido. Nos testes, as travadas ao aproximar e afastar caíram para menos da metade.",
  "partes": [
-  "atualizacoes/1.1.1/parte00"
+  "atualizacoes/1.1.2/parte00"
  ],
- "tamanho": 513560,
- "sha256": "65f673eaffed4026ed2ee9c86f84294796b0cd52e5df72b7de7767a417aea0e9"
+ "tamanho": 12817845,
+ "sha256": "9ce61c3f1fd68e68b060174beb5fc2b40e4fdef7495e62942eee91df23c441fb"
 }
