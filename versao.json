@@ -1,9 +1,9 @@
 {
- "versao": "1.1.3",
- "notas": "Removida uma caixa amarela repetida perto do posto Alpha, em Port Gellhorn.",
+ "versao": "1.1.4",
+ "notas": "Mapa mais limpo: saíram 22 pontos de cartas que na verdade vinham de caixas amarelas (o conteúdo da caixa é sorteado), além de duas caixas repetidas em Port Gellhorn.",
  "partes": [
-  "atualizacoes/1.1.3/parte00"
+  "atualizacoes/1.1.4/parte00"
  ],
- "tamanho": 12822584,
- "sha256": "982269ea1e5e75cf0c035247f4140d433d2a531188b376d30227f82fdc6155be"
+ "tamanho": 12821294,
+ "sha256": "80be0a16ef706b6684a4367124a1eb8097835e8b8b18aa58e325331832ebda3d"
 }
