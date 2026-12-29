@@ -1,9 +1,9 @@
 {
- "versao": "1.1.5",
- "notas": "Corrigido: a chaminé da fazenda Howe Dairy tem uma caixa amarela, não as cartas Gerry Northgate e Christoph Schulz.",
+ "versao": "1.1.6",
+ "notas": "Mapa atualizado: Bruxa do Pântano (2ª visita), ponte Lento Causeway adicionada, várias pontes confirmadas no jogo e dicas nas pontes difíceis.",
  "partes": [
-  "atualizacoes/1.1.5/parte00"
+  "atualizacoes/1.1.6/parte00"
  ],
- "tamanho": 12821311,
- "sha256": "01aad7a56ae3218a59068e9fec8565dd8e8e514a6be6a3f8efeadd612484929c"
+ "tamanho": 12821636,
+ "sha256": "a184e0eac7d91b64979828da1f8160319582a28e394c3b58a29decbd0ff38773"
 }
