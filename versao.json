@@ -1,9 +1,9 @@
 {
- "versao": "1.1.4",
- "notas": "Mapa mais limpo: saíram 22 pontos de cartas que na verdade vinham de caixas amarelas (o conteúdo da caixa é sorteado), além de duas caixas repetidas em Port Gellhorn.",
+ "versao": "1.1.5",
+ "notas": "Corrigido: a chaminé da fazenda Howe Dairy tem uma caixa amarela, não as cartas Gerry Northgate e Christoph Schulz.",
  "partes": [
-  "atualizacoes/1.1.4/parte00"
+  "atualizacoes/1.1.5/parte00"
  ],
- "tamanho": 12821294,
- "sha256": "80be0a16ef706b6684a4367124a1eb8097835e8b8b18aa58e325331832ebda3d"
+ "tamanho": 12821311,
+ "sha256": "01aad7a56ae3218a59068e9fec8565dd8e8e514a6be6a3f8efeadd612484929c"
 }
