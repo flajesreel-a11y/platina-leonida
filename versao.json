@@ -1,9 +1,9 @@
 {
- "versao": "1.1.7",
- "notas": "Mapa atualizado: mais pontes confirmadas no jogo e dicas nas pontes difíceis (Starfish Island, Oleander Boulevard).",
+ "versao": "1.1.8",
+ "notas": "Mapa com as 202 pontes: 14 pontes que faltavam foram adicionadas, mais nomes corrigidos (Ferrovia de Belville West) e pontes confirmadas no jogo.",
  "partes": [
-  "atualizacoes/1.1.7/parte00"
+  "atualizacoes/1.1.8/parte00"
  ],
- "tamanho": 12821703,
- "sha256": "8f8ebca01b9e7d3aa5fbfa079110abe0ee5e0251eec8ee1b35fa211a2be6d506"
+ "tamanho": 12822266,
+ "sha256": "a7c5c9c65383a4f92400201acbf4db43d8ab208b0a34424ef1d481096660401f"
 }
