@@ -1,9 +1,9 @@
 {
- "versao": "1.1.6",
- "notas": "Mapa atualizado: Bruxa do Pântano (2ª visita), ponte Lento Causeway adicionada, várias pontes confirmadas no jogo e dicas nas pontes difíceis.",
+ "versao": "1.1.7",
+ "notas": "Mapa atualizado: mais pontes confirmadas no jogo e dicas nas pontes difíceis (Starfish Island, Oleander Boulevard).",
  "partes": [
-  "atualizacoes/1.1.6/parte00"
+  "atualizacoes/1.1.7/parte00"
  ],
- "tamanho": 12821636,
- "sha256": "a184e0eac7d91b64979828da1f8160319582a28e394c3b58a29decbd0ff38773"
+ "tamanho": 12821703,
+ "sha256": "8f8ebca01b9e7d3aa5fbfa079110abe0ee5e0251eec8ee1b35fa211a2be6d506"
 }
