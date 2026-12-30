@@ -1,9 +1,9 @@
 {
- "versao": "1.1.8",
- "notas": "Mapa com as 202 pontes: 14 pontes que faltavam foram adicionadas, mais nomes corrigidos (Ferrovia de Belville West) e pontes confirmadas no jogo.",
+ "versao": "1.1.9",
+ "notas": "Mapa atualizado: mais pontes confirmadas no jogo e dicas novas.",
  "partes": [
-  "atualizacoes/1.1.8/parte00"
+  "atualizacoes/1.1.9/parte00"
  ],
- "tamanho": 12822266,
- "sha256": "a7c5c9c65383a4f92400201acbf4db43d8ab208b0a34424ef1d481096660401f"
+ "tamanho": 12822358,
+ "sha256": "795fb975cf22d1eddfc8b69c8ee6b673de20d51403858f4680af74d6e074bf94"
 }
