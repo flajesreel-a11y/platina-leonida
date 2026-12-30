@@ -1,9 +1,9 @@
 {
- "versao": "1.1.11",
- "notas": "Mapa atualizado: as 202 pontes confirmadas no jogo.",
+ "versao": "1.1.12",
+ "notas": "Mapa atualizado: pontes e voos de faca confirmados no jogo.",
  "partes": [
-  "atualizacoes/1.1.11/parte00"
+  "atualizacoes/1.1.12/parte00"
  ],
- "tamanho": 12822416,
- "sha256": "54d62f8504e24b27cdb11501a5c5f9f0b41df084e01ee275b0d96e09e7226ed2"
+ "tamanho": 12822430,
+ "sha256": "ed454cd26e9196e110303c44f8e68b91a8b09f38390d073894c6bf074c2b1f7a"
 }
