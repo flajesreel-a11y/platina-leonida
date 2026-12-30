@@ -1,9 +1,9 @@
 {
- "versao": "1.1.10",
- "notas": "Mapa atualizado: as 14 pontes novas confirmadas no jogo e várias outras pontes confirmadas.",
+ "versao": "1.1.11",
+ "notas": "Mapa atualizado: as 202 pontes confirmadas no jogo.",
  "partes": [
-  "atualizacoes/1.1.10/parte00"
+  "atualizacoes/1.1.11/parte00"
  ],
- "tamanho": 12822425,
- "sha256": "a3a68392716999a58493dd389da830af1be700675ba1ce3efff92c24b0f96201"
+ "tamanho": 12822416,
+ "sha256": "54d62f8504e24b27cdb11501a5c5f9f0b41df084e01ee275b0d96e09e7226ed2"
 }
